@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7c3aed" />
+    <title>Moveza — Rent &amp; List Cars in Nigeria</title>
+    <meta
+      name="description"
+      content="Moveza is Nigeria's modern car rental marketplace. Rent quality cars in Lagos, Abuja & Port Harcourt, or list your own car and earn."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" id="top">
+      <div class="container header__inner">
+        <a href="#top" class="logo" aria-label="Moveza home">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" class="icon">
+              <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 11h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V17H9v1.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V17H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="7.5" cy="14" r="1" fill="currentColor"/>
+              <circle cx="16.5" cy="14" r="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo__text">Moveza</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#fleet">Rent a car</a>
+          <a href="#host">List your car</a>
+          <a href="#how">How it works</a>
+          <a href="#cities">Cities</a>
+        </nav>
+
+        <div class="header__actions" id="headerActions">
+          <button class="btn btn--ghost btn--sm" onclick="openModal('loginModal')">Log in</button>
+          <button class="btn btn--primary btn--sm" onclick="openModal('signupModal')">Sign up</button>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" class="icon" id="menuIcon">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <nav class="container" aria-label="Mobile">
+          <a href="#fleet">Rent a car</a>
+          <a href="#host">List your car</a>
+          <a href="#how">How it works</a>
+          <a href="#cities">Cities</a>
+          <div class="mobile-nav__actions" id="mobileNavActions">
+            <button class="btn btn--outline" onclick="openModal('loginModal')">Log in</button>
+            <button class="btn btn--primary" onclick="openModal('signupModal')">Sign up</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <span class="pill">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="icon icon--sm"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 17.3 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2z"/></svg>
+              Trusted by 12,000+ drivers across Nigeria
+            </span>
+            <h1>Rent the perfect car, anywhere in Nigeria.</h1>
+            <p class="lead">
+              Book quality cars from verified hosts in minutes — or list your
+              own car and earn money while it sits idle.
+            </p>
+            <div class="hero__cta">
+              <a href="#fleet" class="btn btn--primary btn--lg">Find a car</a>
+              <button onclick="handleListCarClick()" class="btn btn--outline btn--lg">List your car</button>
+            </div>
+            <dl class="stats">
+              <div><dt>2,400+</dt><dd>Cars available</dd></div>
+              <div><dt>15</dt><dd>Cities covered</dd></div>
+              <div><dt>4.9</dt><dd>Average rating</dd></div>
+            </dl>
+          </div>
+          <div class="hero__media">
+            <img src="cars/hero-suv.png" alt="White SUV available to rent on Moveza, parked on a Lagos street" width="720" height="540" />
+          </div>
+        </div>
+
+        <!-- Search card -->
+        <div class="container">
+          <form class="search-card" id="searchForm">
+            <label class="field">
+              <span class="field__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <span class="field__body">
+                <span class="field__label">Pickup location</span>
+                <input list="city-list" placeholder="Lagos, Abuja, Port Harcourt…" />
+                <datalist id="city-list">
+                  <option value="Lagos"></option>
+                  <option value="Abuja"></option>
+                  <option value="Port Harcourt"></option>
+                  <option value="Ibadan"></option>
+                  <option value="Enugu"></option>
+                </datalist>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="field__body">
+                <span class="field__label">Pickup date</span>
+                <input type="date" />
+              </span>
+            </label>
+            <label class="field">
+              <span class="field__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" class="icon"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="field__body">
+                <span class="field__label">Return date</span>
+                <input type="date" />
+              </span>
+            </label>
+            <button type="submit" class="btn btn--primary btn--lg search-card__btn">
+              <svg viewBox="0 0 24 24" fill="none" class="icon"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Search
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Fleet -->
+      <section id="fleet" class="section container">
+        <div class="section__head">
+          <h2>Popular cars near you</h2>
+          <p>Hand-picked, fully insured cars from verified Nigerian hosts.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Filter cars by type"></div>
+        <div class="grid grid--cars" id="carGrid"></div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how" class="band">
+        <div class="container">
+          <div class="section__head">
+            <h2>Renting a car has never been this easy</h2>
+            <p>From search to steering wheel in four simple steps.</p>
+          </div>
+          <div class="grid grid--steps" id="stepsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Host CTA -->
+      <section id="host" class="section container">
+        <div class="host">
+          <div class="host__copy">
+            <span class="pill pill--light">For car owners</span>
+            <h2>Turn your car into a second income.</h2>
+            <p>
+              List your car on Moveza and start earning from the millions of
+              Nigerians looking for a reliable ride.
+            </p>
+            <ul class="checklist" id="hostBenefits"></ul>
+            <button class="btn btn--secondary btn--lg" onclick="handleListCarClick()">List your car</button>
+          </div>
+          <div class="host__media">
+            <img src="cars/lexus.png" alt="A Lexus SUV listed for rent by a host on Moveza" width="640" height="480" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Cities -->
+      <section id="cities" class="band">
+        <div class="container">
+          <div class="section__head">
+            <h2>Available across Nigeria</h2>
+            <p>Find cars in your city, with more locations added every month.</p>
+          </div>
+          <div class="grid grid--cities" id="citiesGrid"></div>
+        </div>
+      </section>
+      <!-- Admin Dashboard Section -->
+      <!-- Removed in favor of admin.html -->
+    </main>
+
+    <!-- Book Car Modal -->
+    <div class="modal" id="bookModal" hidden>
+      <div class="modal__header">
+        <h3>Book this car</h3>
+        <button type="button" class="modal__close" onclick="closeModals()">&times;</button>
+      </div>
+      <form class="modal__body" id="bookForm">
+        <input type="hidden" name="carId" id="bookCarId" />
+        <p style="font-size: 14px; margin-bottom: 12px; color: #4b5563;">You are booking: <strong id="bookCarName"></strong></p>
+        <label class="field-col">
+          <span class="field-col__label">Your WhatsApp Number</span>
+          <input type="tel" name="customerWhatsApp" id="bookCustomerWhatsApp" class="field-col__input" placeholder="e.g. 2348012345678" required />
+        </label>
+        <div style="display:flex; gap:12px;">
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">Start Date</span>
+            <input type="date" name="startDate" id="bookStartDate" class="field-col__input" required />
+          </label>
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">End Date</span>
+            <input type="date" name="endDate" id="bookEndDate" class="field-col__input" required />
+          </label>
+        </div>
+        <p style="font-size: 14px; margin-top: 12px; font-weight: 500;">Total: <span id="bookTotalPrice">Select dates</span></p>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%; margin-top:16px;">Confirm Booking</button>
+      </form>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden onclick="closeModals()"></div>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal" hidden>
+      <div class="modal__header">
+        <h3>Welcome back</h3>
+        <button class="modal__close" onclick="closeModals()">&times;</button>
+      </div>
+      <form class="modal__body" id="loginForm">
+        <label class="field-col">
+          <span class="field-col__label">Email</span>
+          <input type="email" name="email" class="field-col__input" required />
+        </label>
+        <label class="field-col">
+          <span class="field-col__label">Password</span>
+          <input type="password" name="password" class="field-col__input" required />
+        </label>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%; margin-top:8px;">Log in</button>
+        <button type="button" id="googleLoginBtn" class="btn btn--outline btn--lg" style="width:100%; margin-top:8px; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Sign in with Google
+        </button>
+        <p class="modal__text">Don't have an account? <a href="#" onclick="event.preventDefault(); openModal('signupModal')">Sign up</a></p>
+      </form>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal" hidden>
+      <div class="modal__header">
+        <h3>Create an account</h3>
+        <button class="modal__close" onclick="closeModals()">&times;</button>
+      </div>
+      <form class="modal__body" id="signupForm">
+        <label class="field-col">
+          <span class="field-col__label">Full Name</span>
+          <input type="text" name="name" class="field-col__input" required />
+        </label>
+        <label class="field-col">
+          <span class="field-col__label">Email</span>
+          <input type="email" name="email" class="field-col__input" required />
+        </label>
+        <label class="field-col">
+          <span class="field-col__label">Password</span>
+          <input type="password" name="password" class="field-col__input" required />
+        </label>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%; margin-top:8px;">Sign up</button>
+        <p class="modal__text">Already have an account? <a href="#" onclick="event.preventDefault(); openModal('loginModal')">Log in</a></p>
+      </form>
+    </div>
+
+    <!-- Add Car Modal -->
+    <div class="modal" id="addCarModal" hidden>
+      <div class="modal__header">
+        <h3>List your car</h3>
+        <button class="modal__close" onclick="closeModals()">&times;</button>
+      </div>
+      <form class="modal__body" id="addCarForm">
+        <label class="field-col">
+          <span class="field-col__label">Car Name</span>
+          <input type="text" name="name" class="field-col__input" placeholder="e.g. Toyota Corolla" required />
+        </label>
+        <div style="display:flex; gap:12px;">
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">Type</span>
+            <select name="type" class="field-col__input" required>
+              <option value="Economy">Economy</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Luxury SUV">Luxury SUV</option>
+              <option value="Premium SUV">Premium SUV</option>
+              <option value="Pickup">Pickup</option>
+              <option value="Full-size SUV">Full-size SUV</option>
+            </select>
+          </label>
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">Price per Day (₦)</span>
+            <input type="number" name="price" class="field-col__input" required />
+          </label>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">Seats</span>
+            <input type="number" name="seats" class="field-col__input" value="5" required />
+          </label>
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">Transmission</span>
+            <select name="transmission" class="field-col__input" required>
+              <option value="Automatic">Automatic</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">Location</span>
+            <input type="text" name="location" class="field-col__input" placeholder="e.g. Ikeja, Lagos" required />
+          </label>
+          <label class="field-col" style="flex:1;">
+            <span class="field-col__label">WhatsApp Number</span>
+            <input type="tel" name="whatsapp" class="field-col__input" placeholder="e.g. 2348012345678" required />
+          </label>
+        </div>
+        <label class="field-col">
+          <span class="field-col__label">Upload Image</span>
+          <input type="file" name="imageFile" accept="image/*" class="field-col__input" style="padding: 9px 14px;" required />
+        </label>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%; margin-top:8px;">List Car</button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a href="#top" class="logo" aria-label="Moveza home">
+              <span class="logo__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" class="icon">
+                  <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 11h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V17H9v1.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V17H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="7.5" cy="14" r="1" fill="currentColor"/>
+                  <circle cx="16.5" cy="14" r="1" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="logo__text">Moveza</span>
+            </a>
+            <p class="footer__tag">
+              Nigeria's modern car rental marketplace. Rent quality cars or
+              earn from your own — all in one app.
+            </p>
+          </div>
+          <div class="footer__links" id="footerLinks"></div>
+        </div>
+        <div class="footer__bottom">
+          <p>&copy; <span id="year"></span> Moveza Technologies Ltd. Lagos, Nigeria.</p>
+          <p>Made in Nigeria.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

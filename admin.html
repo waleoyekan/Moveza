@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moveza Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <h2>Moveza <span style="font-weight: 400; font-size: 14px; color: #a1a1aa;">Admin</span></h2>
+      </div>
+      <nav class="sidebar__nav">
+        <button class="nav-item active" data-tab="listings" onclick="switchTab('listings')">Listings</button>
+        <button class="nav-item" data-tab="bookings" onclick="switchTab('bookings')">Bookings</button>
+      </nav>
+      <div class="sidebar__foot">
+        <a href="index.html" class="btn btn--outline" style="width: 100%; text-align: center;">Back to Site</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <h1 id="pageTitle">Listings Management</h1>
+        <div class="admin-header__actions">
+          <button class="btn btn--primary" onclick="openAdminCarModal()">Add Car</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- Listings Tab -->
+        <div id="tab-listings" class="tab-content active">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Car Name</th>
+                  <th>Owner / WhatsApp</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="listingsTableBody">
+                <!-- Rows populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bookings Tab -->
+        <div id="tab-bookings" class="tab-content">
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Car</th>
+                  <th>Customer Email</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Total Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody">
+                <!-- Rows populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Car Modal for Admin -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden onclick="closeModals()"></div>
+  <div class="modal" id="addCarModal" hidden>
+    <div class="modal__header">
+      <h3>Add New Car</h3>
+      <button type="button" class="modal__close" onclick="closeModals()">&times;</button>
+    </div>
+    <form class="modal__body" id="addCarForm">
+      <label class="field-col">
+        <span class="field-col__label">Car Name</span>
+        <input type="text" name="name" class="field-col__input" placeholder="e.g. Toyota Camry 2021" required />
+      </label>
+      <div style="display:flex; gap:12px;">
+        <label class="field-col" style="flex:1;">
+          <span class="field-col__label">Price / day (₦)</span>
+          <input type="number" name="price" class="field-col__input" placeholder="e.g. 45000" required />
+        </label>
+        <label class="field-col" style="flex:1;">
+          <span class="field-col__label">Seats</span>
+          <input type="number" name="seats" class="field-col__input" value="5" required />
+        </label>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <label class="field-col" style="flex:1;">
+          <span class="field-col__label">Type</span>
+          <select name="type" class="field-col__input" required>
+            <option>Economy</option>
+            <option>Sedan</option>
+            <option>Luxury SUV</option>
+            <option>Premium SUV</option>
+            <option>Pickup</option>
+            <option>Full-size SUV</option>
+          </select>
+        </label>
+        <label class="field-col" style="flex:1;">
+          <span class="field-col__label">Transmission</span>
+          <select name="transmission" class="field-col__input" required>
+            <option>Automatic</option>
+            <option>Manual</option>
+          </select>
+        </label>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <label class="field-col" style="flex:1;">
+          <span class="field-col__label">Location</span>
+          <input type="text" name="location" class="field-col__input" placeholder="e.g. Ikeja, Lagos" required />
+        </label>
+        <label class="field-col" style="flex:1;">
+          <span class="field-col__label">WhatsApp Number</span>
+          <input type="tel" name="whatsapp" class="field-col__input" placeholder="e.g. 2348012345678" required />
+        </label>
+      </div>
+      <label class="field-col">
+        <span class="field-col__label">Upload Image</span>
+        <input type="file" name="imageFile" accept="image/*" class="field-col__input" style="padding: 9px 14px;" required />
+      </label>
+      <button type="submit" class="btn btn--primary btn--lg" style="width:100%; margin-top:8px;">Save Car</button>
+    </form>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+      
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+
+      document.getElementById('pageTitle').textContent = tabId.charAt(0).toUpperCase() + tabId.slice(1) + ' Management';
+    }
+
+    function openAdminCarModal() {
+      document.getElementById('modalBackdrop').hidden = false;
+      document.getElementById('addCarModal').hidden = false;
+    }
+
+    function closeModals() {
+      document.getElementById('modalBackdrop').hidden = true;
+      document.getElementById('addCarModal').hidden = true;
+    }
+  </script>
+</body>
+</html>
